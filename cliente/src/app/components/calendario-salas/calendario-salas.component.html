@@ -1,0 +1,240 @@
+<div class="content">
+  <div class="content-header row align-items-center">
+    <div class="content-return-btn">
+      <a [routerLink]="['/']" class="btn btn-light">
+        <i class="bi bi-arrow-bar-left"></i> Salir
+      </a>
+    </div>
+    <div class="col-md-6">
+      <h2>Calendario</h2>
+      <h6 class="text-muted" *ngIf="sala">Sala de junta {{ sala.nombre }}</h6>
+    </div>
+  </div>
+  <div class="card card-calendar">
+    <div class="card-body">
+      <full-calendar [options]="calendarOptions" >
+        <ng-template #eventContent let-arg>
+          <div class="content-event">
+            <img [src]="'/assets/img/g584.png'" alt="" class="user-img" />
+            <b>{{ arg.event.title }}</b
+            ><br />
+            <b>{{ arg.event.extendedProps.hora_inicial }}</b>
+            <b> - </b>
+            <b>{{ arg.event.extendedProps.hora_final }}</b>
+          </div>
+        </ng-template>
+      </full-calendar>
+    </div>
+  </div>
+</div>
+
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="addEvent"
+  aria-labelledby="offcanvasRightLabel"
+>
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasRightLabel">Agregar Evento</h5>
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <form [formGroup]="formAdd" (ngSubmit)="onSubmit()" action="">
+    <div class="offcanvas-body">
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="floatingInput"
+          formControlName="titulo"
+          name="titulo"
+        />
+        <label for="floatingInput">Titulo</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="floatingInput"
+          formControlName="nombre_persona"
+          name="nombre_persona"
+        />
+        <label for="floatingInput">Nombre</label>
+      </div>
+      <div class="form-floating mb-3">
+        <textarea
+          class="form-control"
+          formControlName="descripcion"
+          name="descripcion"
+          id="floatingTextarea2"
+          style="height: 100px"
+        ></textarea>
+        <label for="floatingTextarea2">Descripción</label>
+      </div>
+      <div class="row g-2">
+        <div class="col-md">
+          <div class="form-floating mb-3">
+            <select
+              class="form-select"
+              id="floatingInput"
+              formControlName="hora_inicial"
+              name="hora_inicial"
+              aria-label="Floating label select example"
+              (change)="generarHorasDisponibles($event)"
+            >
+              <option selected>Selección una hora</option>
+              <option *ngFor="let item of horas" [value]="item" >{{item}}</option>
+            </select>
+            <label for="floatingSelect">Hora Inicial</label>
+          </div>
+        </div>
+        <div class="col-md">
+          <div class="form-floating mb-3">
+            <select
+              class="form-select"
+              id="floatingInput"
+              formControlName="hora_final"
+              name="hora_final"
+              aria-label="Floating label select example"
+              (change)="changeHoraFinal()"
+            >
+              <option selected>Selección una hora</option>
+            <option *ngFor="let item of horasDisponibles" [value]="item">{{item}}</option>
+            </select>
+            <label for="floatingSelect">Hora Final</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="offcanvas-footer">
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="offcanvas"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="formAdd.pristine || formAdd.invalid"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="detailsEvent"
+  aria-labelledby="offcanvasRightLabel"
+>
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasRightLabel">Modificar Evento</h5>
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <form [formGroup]="formEdit" (ngSubmit)="modificarEvento()" action="">
+    <div class="offcanvas-body">
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="floatingInput"
+          formControlName="titulo"
+          name="titulo"
+        />
+        <label for="floatingInput">Titulo</label>
+      </div>
+      <div class="form-floating mb-3">
+        <input
+          type="text"
+          class="form-control"
+          id="floatingInput"
+          formControlName="nombre_persona"
+          name="nombre_persona"
+        />
+        <label for="floatingInput">Nombre</label>
+      </div>
+      <div class="form-floating mb-3">
+        <textarea
+          class="form-control"
+          formControlName="descripcion"
+          name="descripcion"
+          id="floatingTextarea2"
+          style="height: 100px"
+        ></textarea>
+        <label for="floatingTextarea2">Descripción</label>
+      </div>
+      <div class="row g-2">
+        <div class="col-md">
+          <div class="form-floating mb-3">
+            <select
+              class="form-select"
+              id="floatingInput"
+              formControlName="hora_inicial"
+              name="hora_inicial"
+              aria-label="Floating label select example"
+              (change)="generarHorasDisponibles($event)"
+            >
+              <option selected>Selección una hora</option>
+              <option *ngFor="let item of horas" [value]="item" >{{item}}</option>
+            </select>
+            <label for="floatingSelect">Hora Inicial</label>
+          </div>
+        </div>
+        <div class="col-md">
+          <div class="form-floating mb-3">
+            <select
+              class="form-select"
+              id="floatingInput"
+              formControlName="hora_final"
+              name="hora_final"
+              aria-label="Floating label select example"
+              (change)="changeHoraFinal()"
+            >
+              <option selected>Selección una hora</option>
+            <option *ngFor="let item of horasDisponibles" [value]="item">{{item}}</option>
+            </select>
+            <label for="floatingSelect">Hora Final</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="offcanvas-footer">
+      <div class="d-grid gap-2 d-md-flex  p-2">
+        <button
+          type="button"
+          class="btn btn-danger btn-w-full"
+          data-bs-dismiss="offcanvas"
+          (click)="eliminarEvento()"
+        >
+          Eliminar
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary btn-w-full"
+          data-bs-dismiss="offcanvas"
+          [disabled]="formEdit.pristine || formEdit.invalid"
+        >
+          Modificar
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<a [routerLink]="['/screen/calendario/', salaId]" class="btn"></a>

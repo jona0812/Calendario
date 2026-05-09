@@ -1,0 +1,82 @@
+.content {
+  padding: 20px;
+
+}
+:host ::ng-deep .fc-prev-button {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+  border-radius: 20px;
+}
+
+:host ::ng-deep .fc-daygrid-day-top > a {
+  text-decoration: none;
+  color: rgb(37, 37, 37);
+}
+
+:host ::ng-deep .fc-prev-button:hover {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+}
+
+:host ::ng-deep .fc-next-button {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+  border-radius: 20px;
+}
+
+:host ::ng-deep .fc-next-button:hover {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+}
+
+:host ::ng-deep .fc-today-button {
+  background-color: black;
+  color: white;
+}
+
+:host ::ng-deep .fc-today-button:disabled {
+  background-color: black;
+  color: white;
+}
+:host ::ng-deep .fc-scrollgrid-sync-inner>a{
+  text-decoration: none;
+  color: rgb(53, 53, 53);
+}
+.offcanvas {
+z-index: 900;
+}
+:host ::ng-deep .offcanvas-backdrop{
+  z-index: 899 !important
+}
+.card-calendar{
+  border: none;
+}
+.content-header{
+  margin-bottom: 20px;
+}
+.content-event{
+  padding: 10px;
+}
+
+.user-img{
+  width: 50px;
+  border-radius: 50px;
+  margin-right: 10px;
+}
+
+.content-return-btn{
+  width: 8%;
+}
+
+
+.btn-w-full{
+  width: 100%;
+}

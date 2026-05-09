@@ -1,0 +1,160 @@
+.content {
+  padding: 20px;
+
+}
+.img-pollocoa{
+  width: 130px;
+}
+:host ::ng-deep .fc-prev-button {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+  border-radius: 20px;
+}
+
+:host ::ng-deep .fc-daygrid-day-top > a {
+  text-decoration: none;
+  color: rgb(167, 167, 167);
+}
+
+:host ::ng-deep .fc-prev-button:hover {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+}
+
+:host ::ng-deep .fc-next-button {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+  border-radius: 20px;
+}
+
+:host ::ng-deep .fc-next-button:hover {
+  margin-right: 10px;
+  background: white;
+  border: none;
+  color: #000;
+}
+
+:host ::ng-deep .fc-today-button {
+  background-color: black;
+  color: white;
+}
+
+:host ::ng-deep .fc-today-button:disabled {
+  background-color: black;
+  color: white;
+}
+:host ::ng-deep .fc-scrollgrid-sync-inner > a {
+  text-decoration: none;
+  color: rgb(167, 167, 167);
+}
+.offcanvas {
+  z-index: 900;
+}
+:host ::ng-deep .offcanvas-backdrop {
+  z-index: 899 !important;
+}
+:host ::ng-deep .fc-event{
+  border: none;
+}
+:host ::ng-deep .fc-event-main{
+  background-color: #fff;
+}
+.card-calendar {
+  border: none;
+}
+.content-header {
+  margin-bottom: 20px;
+}
+:host ::ng-deep.content-event {
+  padding: 10px;
+}
+
+:host ::ng-deep .text-muted{
+  color: rgba(33, 37, 41, 0.75);
+}
+
+:host ::ng-deep .user-img {
+  width: 50px;
+  border-radius: 50px;
+  margin-right: 10px;
+}
+
+.content-return-btn {
+  width: 8%;
+}
+:host ::ng-deep .base-event{
+  background-color: #F4F7FF !important;
+  border: none;
+}
+:host ::ng-deep .event-gradient-no-current {
+  background: #FFFFFF;
+  color: black ;
+  border: none;
+  border-radius: 10px;
+  height: 100%;
+  box-shadow: 0.1rem 0.1rem 0.1rem rgba(163, 163, 163, 0.5);
+  border: 0.1px solid rgb(214, 214, 214);
+}
+
+:host ::ng-deep .event-gradient {
+  background: linear-gradient(to right, #0e74da, #98c4ff);
+  border-radius: 10px;
+  color: white ;
+  box-shadow: 0.2rem 0.2rem 0.2rem rgba(0, 0, 0, 0.5);
+  height: 100%;
+  width: 100%;
+  transition: background-color 0.5s ease;
+}
+
+:host ::ng-deep .fc-timegrid-now-indicator-line {
+  background: #102FBD
+}
+
+:host ::ng-deep .fc-timegrid-slot-lane{
+border: none;
+}
+:host ::ng-deep .fc-day-today {
+  background-color: #F4F7FF !important;
+}
+
+.offcanvas-event-details{
+  top: 2%;
+  height: 90%;
+  border-bottom-left-radius: 10px;
+  border-top-left-radius: 10px;
+}
+.offcanvas-header.align-items-center {
+  display: flex;
+      justify-content: center;
+      align-items: center;
+}
+.img-user-details{
+  width: 20px;
+  border-radius: 50px;
+}
+
+.number-box {
+  font-size: 50px;
+  border-radius: 5px;
+  margin-right: 20px;
+  border: 1px solid #9c9c9c; /* Borde negro */
+  padding: 5px; /* Espaciado interno */
+  display: inline-block; /* Para que los números aparezcan en línea */
+}
+.videoStream{
+  width: 100%;
+  height: 100%;
+}
+
+.badge-event-details{
+  background-color: #F4F4F4 !important;
+  padding: 15px;
+  border-radius: 10px;
+  color: #B5BDD2 !important;
+}

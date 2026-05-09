@@ -1,0 +1,5 @@
+export const environment = {
+  production: true,
+  url: 'http://localhost:3000/v1/api',
+  socketUrl: 'http://localhost:3000'
+};

@@ -1,0 +1,35 @@
+.contet-title{
+    display: flex;
+    flex-direction: column;
+}
+.buscar-input{
+    width: 200px;
+    border-radius: 10px;
+}
+.btn-agg{
+    width: 100px;
+    height: 58px;
+}
+.editar{
+    font-size: 25px;
+    margin-right: 1px;
+}
+.editar:hover{
+    color: orange;
+    
+}
+.borrar{
+    font-size: 25px;
+   
+}
+.borrar:hover{
+    color: red;
+}
+.offcanvas-header{
+    border-bottom: 1px solid #dee2e6;
+}
+.offcanvas-footer {
+    padding: 1rem 1rem;
+    border-top: 1px solid #dee2e6;
+  }
+

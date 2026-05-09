@@ -1,0 +1,30 @@
+<div class="conten">
+  <video #preview id="preview" width="1000px" height="1000" autoplay muted></video>
+<!--   <button (click)="startScreenShare()">Comenzar captura</button> -->
+  <div class="conti_form">
+    <img src="/assets/img/cropped-Fav-Pollocoa-2.png" width="80px" alt="fff" class='Img'>
+    <div class="texto">
+        <p class="titulo">¡ Bienvenido a C.E.M !</p>
+        <p class="desc">Ingresa el código para comenzar la transmisión.</p>
+    </div>
+    <form [formGroup]="verificationForm" (ngSubmit)="OnSubmit()" action="">
+      <div class="verification-code">
+        <input type="text" maxlength="1" formControlName="digit1" id="digit1" (keyup)="focusNextInput(0)"/>
+        <input type="text" maxlength="1" formControlName="digit2" id="digit2" (keyup)="focusNextInput(1)"/>
+        <input type="text" maxlength="1" formControlName="digit3" id="digit3" (keyup)="focusNextInput(2)"/>
+        <input type="text" maxlength="1" formControlName="digit4" id="digit4" (keyup)="focusNextInput(3)"/>
+        <input type="text" maxlength="1" formControlName="digit5" id="digit5" (keyup)="focusNextInput(4)"/>
+        <input type="text" maxlength="1" formControlName="digit6" id="digit6" (keyup)="focusNextInput(5)"/>
+      </div>
+      <button class="button login__submit" type="submit">
+        <span class="button__text">Trasmitir</span>
+      </button>
+    </form>
+
+  </div>
+
+
+</div>
+
+
+<!-- <video [src]="mediaRecorder"></video> -->

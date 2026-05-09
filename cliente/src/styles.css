@@ -1,0 +1,6 @@
+/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap");
+body {
+  background: #F5F5F5 !important;
+  font-family: "Open Sans", sans-serif;
+}

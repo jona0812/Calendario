@@ -1,0 +1,113 @@
+<video #remoteVideo autoplay controls width="1920" height="1080"></video>
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#streamVideo">
+    Launch demo modal
+  </button>
+
+<div class="content">
+  <div class="content-header row align-items-center">
+    <div class="content-return-btn">
+      <img
+        [routerLink]="['/']"
+        src="/assets/img/cropped-Fav-Pollocoa-2.png"
+        alt=""
+        class="img-pollocoa"
+      />
+    </div>
+    <div class="col-md-10 text-center">
+      <h3 *ngIf="horaEnFormato12Horas">{{ horaEnFormato12Horas }}</h3>
+    </div>
+  </div>
+
+  <div class="card card-calendar">
+    <div class="card-body">
+      <full-calendar #fullcalendar [options]="calendarOptions"> </full-calendar>
+    </div>
+  </div>
+</div>
+
+<div
+  class="offcanvas offcanvas-end offcanvas-event-details"
+  data-bs-scroll="true"
+  data-bs-backdrop="false"
+  tabindex="-1"
+  id="viewDetailsEvent"
+  aria-labelledby="offcanvasRightLabel"
+>
+  <div class="offcanvas-header align-items-center">
+    <h5 class="offcanvas-title" id="offcanvasRightLabel">
+      <span class="badge text-bg-light badge-event-details">En Proceso</span>
+    </h5>
+  </div>
+  <div class="offcanvas-body">
+    <div *ngIf="dataDetailsEvent">
+      <div class="mb-3">
+        <h3>{{ dataDetailsEvent.titulo }}</h3>
+        <!-- <small class="text-muted">{{formatDate(dataDetailsEvent.fecha)}}, {{dataDetailsEvent.hora_inicial}} - {{dataDetailsEvent.hora_final}}</small> -->
+      </div>
+      <div class="mb-4">
+        <small class="text-muted">
+          <div class="row align-items-center">
+            <div class="col-1">
+              <i class="bi bi-info-circle-fill"></i>
+            </div>
+            <div class="col-11">
+              {{ dataDetailsEvent.descripcion }}
+            </div>
+          </div>
+        </small>
+      </div>
+      <div class="mb-5">
+        <small>
+          <div class="row align-items-center">
+            <div class="col-5">nombre de la persona</div>
+            <div class="col-7 text-end">
+              <img
+                [src]="dataDetailsEvent.imgUser"
+                alt=""
+                class="img-user-details"
+              />
+              {{ dataDetailsEvent.nombre_persona }}
+            </div>
+          </div>
+        </small>
+      </div>
+      <div class="row align-items-center mb-3">
+        <h6>Código para trasmitir</h6>
+        <div class="col">
+          <!-- Recuadros para los números -->
+          <div
+            class="number-box"
+            *ngFor="
+              let digito of dataDetailsEvent.codigoPresentar
+                .toString()
+                .split('')
+            "
+          >
+            {{ digito }}
+          </div>
+        </div>
+      </div>
+      <div>
+        <small class="text-muted">
+          Para compartir tu pantalla, por favor accede a la siguiente URL:
+          http://localhost:4200/trasmitir
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal fade"
+  id="streamVideo"
+  tabindex="-1"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-body"></div>
+    </div>
+  </div>
+</div>
+

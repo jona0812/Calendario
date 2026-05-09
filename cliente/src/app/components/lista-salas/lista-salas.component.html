@@ -1,0 +1,56 @@
+<div class="container">
+  <div class="content-header">
+    <h2>Salas de juntas</h2>
+    <h6>Toda la información sobre tu negocio aquí.</h6>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+        <div class="card card-salas-juntas mb-3" *ngFor="let item of dataSalas"  (click)="onclickNaviagate(item)" >
+          <div class="card-body">
+            <div class="row">
+              <div class="card text-center card-title-salas">
+                <div class="card-body">
+                  {{ item.nombre }}
+                </div>
+              </div>
+
+              <div class="sillas">
+                <div class="content-silla"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla"></div>
+              </div>
+              <div class="mesa"></div>
+              <div class="sillas">
+                <div class="content-silla content-silla-bottom"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla content-silla-bottom"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla content-silla-bottom"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla content-silla-bottom"></div>
+              </div>
+              <div class="sillas">
+                <div class="content-silla content-silla-bottom"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
